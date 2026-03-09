@@ -1,0 +1,25 @@
+version: "1.0"
+
+# Application Configuration
+app:
+  image_registry: ghcr.io/titan-m/mirage-demo
+  port: 3000
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+
+# Ephemeral Database Configuration
+database:
+  enabled: true
+  engine: postgres
+  version: "16-alpine"
+  storage: "1Gi"
+
+  # Hooks that run before the app container starts
+  hooks:
+    migrate: "npm run db:migrate"
+    seed: "npm run db:seed"
