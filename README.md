@@ -1,4 +1,4 @@
-# 🏜️ Mirage Demo Application
+# 🏜️ Mirage Demo Application Test
 
 A minimal full-stack Express.js + Prisma application designed to showcase [Mirage](https://github.com/Titan-M/ephemeral-nexus) preview environments.
 
