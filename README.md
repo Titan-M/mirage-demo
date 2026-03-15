@@ -83,6 +83,30 @@ npx prisma migrate dev
 npm run dev
 ```
 
+## Local Production-Style Run (Docker)
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
+
+This starts:
+
+- `postgres` (ephemeral demo DB)
+- `app` (Express + Prisma)
+
+The app container runs migrations and seed before starting:
+
+```bash
+npm run db:migrate && npm run db:seed && npm run start
+```
+
+Stop everything:
+
+```bash
+docker compose down
+```
+
 ## License
 
 MIT
